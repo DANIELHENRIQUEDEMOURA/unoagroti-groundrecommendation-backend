@@ -1,0 +1,37 @@
+version: '3'
+
+services:
+  database:
+    image: postgres:latest
+    volumes:
+      - persist_data:${DB_VOLUME_DIR}
+    ports:
+      - 5432:${DB_PORT}
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    networks:
+      - app-network
+    restart: no
+  
+  node-app:
+    build: 
+      context: .
+      dockerfile: Dockerfile.node
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      - database
+    command: npm run dev
+    networks:
+    - app-network
+
+volumes:
+  persist_data:
+
+networks:
+  app-network:

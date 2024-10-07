@@ -1,0 +1,96 @@
+import { userServices } from "../../services/user/index.js";
+
+const create = async (req, res) => {
+    try {
+        const data = {
+            email: req.body.email || undefined,
+            username: req.body.username || undefined,
+            password: req.body.password || undefined,
+            name: req.body.name || undefined,
+        }
+
+        const result = await userServices.create(data);
+        if (result.success) {
+            return res.status(201).send({
+                type: 'success',
+                message: 'User registered successfully',
+            });
+        } else {
+            if (result.error === 'User already exists') {
+                return res.status(409).send({
+                    type: 'error',
+                    message: result.error,
+                });
+            } else if (Array.isArray(result.error)) {
+                return res.status(400).send({
+                    type: 'error',
+                    message: 'Validation errors',
+                    errors: result.error
+                });
+            } else {
+                return res.status(400).send({
+                    type: 'error',
+                    message: result.error
+                });
+            }
+        }
+    } catch (error) {
+        return res.status(500).send({
+            type: 'error',
+            message: 'We were unable to register. Please try again later.',
+        });
+    }
+}
+
+const login = async (req, res) => {
+    try {
+        const data = {
+            email: req.body.email || undefined,
+            username: req.body.username || undefined,
+            password: req.body.password,
+        }
+
+        const result = await userServices.login(data);
+
+        if (result.success) {
+            return res.status(200).send({
+                type: 'success',
+                message: 'Login successful',
+                data: result.data
+            });
+        } else {
+            if (result.error === 'User not found' || result.error === 'Invalid credentials') {
+                return res.status(401).send({
+                    type: 'error',
+                    message: result.error
+                });
+            } else if (Array.isArray(result.error)) {
+                return res.status(400).send({
+                    type: 'error',
+                    message: 'Validation errors',
+                    errors: result.error
+                }) 
+            } else {
+                return res.status(500).send({
+                    type: 'error',
+                    message: 'Internal server error'
+                });
+            }
+        }
+    } catch (error) {
+        return res.status(500).send({
+            type: 'error',
+            message: 'We were unable to process your request. Please try again later.'
+        });
+    }
+}
+
+export const userController = {
+    create,
+    login,
+};
+
+export {
+    create,
+    login,
+}
