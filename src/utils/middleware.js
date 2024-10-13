@@ -31,6 +31,7 @@ const checkTokenMiddleware = (req, res, next) => {
             next();
         });
     } catch (error) {
+        console.log(error)
         return res.status(500).send({
             type: 'error',
             message: 'Failed to authenticate token'

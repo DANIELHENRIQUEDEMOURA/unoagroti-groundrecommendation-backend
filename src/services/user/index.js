@@ -50,6 +50,7 @@ const create = async ({ email, username, password, name }) => {
             return { success: false, error: 'User already exists' };
         }
     } catch (error) {
+        console.log(error)
         if (error instanceof z.ZodError) {
             return { success: false, error: error.errors };
         }
@@ -96,6 +97,7 @@ const login = async ({ email, username, password }) => {
             }
         };
     } catch (error) {
+        console.log(error)
         if (error instanceof z.ZodError) {
             return { success: false, error: error.errors };
         }
