@@ -35,6 +35,7 @@ const create = async (req, res) => {
             }
         }
     } catch (error) {
+        console.log(error)
         return res.status(500).send({
             type: 'error',
             message: 'We were unable to register. Please try again later.',
@@ -78,6 +79,7 @@ const login = async (req, res) => {
             }
         }
     } catch (error) {
+        console.log(error)
         return res.status(500).send({
             type: 'error',
             message: 'We were unable to process your request. Please try again later.'
