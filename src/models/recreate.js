@@ -1,10 +1,12 @@
 import { Sample } from "./Sample.js";
 import { User } from "./User.js";
 import { Farm } from "./Farm.js";
+import { Plot } from "./Plot.js";
+import { AgriculturalYear } from "./AgriculturalYear.js";
 
-setTimeout(async() => {
-    const forceRecreate = process.argv.includes('--recreate-database')
-    await Sample.sync({force: forceRecreate});
-    await User.sync({force: forceRecreate});
-    await Farm.sync({force: forceRecreate});
-}, 5_000);
+const forceRecreate = process.argv.includes('--recreate-database')
+await Sample.sync({force: forceRecreate});
+await User.sync({force: forceRecreate});
+await Farm.sync({force: forceRecreate});
+await Plot.sync({force: forceRecreate});
+await AgriculturalYear.sync({force: forceRecreate});

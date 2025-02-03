@@ -10,7 +10,7 @@ const checkTokenMiddleware = (req, res, next) => {
             });
         }
 
-        const token = authHeader.split(' ')[1]; // 'Bearer <token>'
+        const [,token] = authHeader.split(' ');
 
         if (!token) {
             return res.status(401).send({
