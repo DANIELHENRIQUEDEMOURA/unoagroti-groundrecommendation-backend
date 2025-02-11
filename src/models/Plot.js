@@ -1,8 +1,8 @@
 import {database}  from "../config/database.js";
 import { DataTypes } from "sequelize";
-import { User } from "./User.js";
 import { Farm } from "./Farm.js";
-export const Plot = database.define(
+
+const Plot = database.define(
   'plot',
   {
     id: {
@@ -90,3 +90,5 @@ export const Plot = database.define(
 
 Plot.belongsTo(Farm, { foreignKey: 'farm_id' });
 Farm.hasMany(Plot, { foreignKey: 'farm_id' });
+
+export { Plot };

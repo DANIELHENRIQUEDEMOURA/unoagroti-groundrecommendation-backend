@@ -1,8 +1,7 @@
 import {database}  from "../config/database.js";
 import { DataTypes } from "sequelize";
-import { Plot } from "./Plot.js";
-import { User } from "./User.js";
 import { Grid } from "./Grid.js";
+import { User } from "./User.js";
 
 const LaboratoryReport = database.define(
   'laboratory_report',

@@ -3,7 +3,7 @@ import { DataTypes } from "sequelize";
 import { Plot } from "./Plot.js";
 import { User } from "./User.js";
 
-export const AgriculturalYear = database.define(
+const AgriculturalYear = database.define(
   'agricultural_year',
   {
     id: {
@@ -68,3 +68,5 @@ Plot.hasMany(AgriculturalYear, { foreignKey: 'plot_id' });
 
 AgriculturalYear.belongsTo(User, { foreignKey: 'user_id' });
 User.hasMany(AgriculturalYear, { foreignKey: 'user_id' });
+
+export { AgriculturalYear };
