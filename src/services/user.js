@@ -1,4 +1,4 @@
-import { User } from '../../models/User.js';
+import { User } from '../models/User.js';
 import { z } from 'zod';
 import { Op } from 'sequelize';
 import bcrypt from 'bcrypt';

@@ -1,5 +1,5 @@
 import { Op } from 'sequelize';
-import { Farm } from '../../models/Farm.js';
+import { Farm } from '../models/Farm.js';
 import { z } from 'zod';
 
 const createFarmSchema = z.object({

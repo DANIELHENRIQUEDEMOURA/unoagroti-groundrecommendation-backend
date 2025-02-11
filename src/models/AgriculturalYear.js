@@ -37,8 +37,7 @@ export const AgriculturalYear = database.define(
         allowNull: false,
     },
     plotId: {
-        field: 'pl
-        ot_id',
+        field: 'plot_id',
         type: DataTypes.INTEGER,
         allowNull: false,
         references: {

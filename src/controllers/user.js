@@ -1,4 +1,4 @@
-import { userServices } from "../../services/user/index.js";
+import { userServices } from "../services/user.js";
 
 const create = async (req, res) => {
     try {

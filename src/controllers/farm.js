@@ -1,5 +1,5 @@
-import { farmServices } from '../../services/farm/index.js';
-import { User } from '../../models/User.js';
+import { farmServices } from '../services/farm.js';
+import { User } from '../models/User.js';
 
 const create = async (req, res)  => {
     try {
