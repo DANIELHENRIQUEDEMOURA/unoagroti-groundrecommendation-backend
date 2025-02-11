@@ -1,7 +1,6 @@
-import { SoilSample } from '../models/SoilSample.js'; // Importando o modelo SoilSample
+import { SoilSample } from '../models/SoilSample.js';
 import { z } from 'zod';
 
-// Definindo os schemas de validação
 const createSoilSampleSchema = z.object({
     latitude: z.number().min(-90, 'A latitude deve estar entre -90 e 90').max(90),
     longitude: z.number().min(-180, 'A longitude deve estar entre -180 e 180').max(180),
@@ -20,7 +19,6 @@ const getSoilSampleSchema = z.object({
     gridId: z.number().optional(),
 });
 
-// Função para criar um novo SoilSample
 const create = async (data) => {
     try {
         createSoilSampleSchema.parse(data);
@@ -35,7 +33,6 @@ const create = async (data) => {
     }
 };
 
-// Função para obter um SoilSample
 const get = async (query) => {
     try {
         getSoilSampleSchema.parse(query);
@@ -53,7 +50,6 @@ const get = async (query) => {
     }
 };
 
-// Função para obter todas as SoilSamples
 const getAll = async () => {
     try {
         const soilSamples = await SoilSample.findAll();
@@ -64,7 +60,6 @@ const getAll = async () => {
     }
 };
 
-// Função para atualizar uma SoilSample
 const update = async (id, data) => {
     try {
         const soilSample = await SoilSample.findByPk(id);
@@ -82,7 +77,6 @@ const update = async (id, data) => {
     }
 };
 
-// Função para remover uma SoilSample
 const remove = async (id) => {
     try {
         const soilSample = await SoilSample.findByPk(id);

@@ -1,5 +1,4 @@
-import { Op } from 'sequelize';
-import { Plot } from '../models/Plot.js'; // Importando o modelo Plot
+import { Plot } from '../models/Plot.js';
 import { z } from 'zod';
 
 const createPlotSchema = z.object({

@@ -1,4 +1,3 @@
-import { Op } from 'sequelize';
 import { AgriculturalYear } from '../models/AgriculturalYear.js';
 import { z } from 'zod';
 

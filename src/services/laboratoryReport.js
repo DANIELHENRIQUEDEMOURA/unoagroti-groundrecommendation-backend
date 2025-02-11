@@ -1,7 +1,6 @@
-import { LaboratoryReport } from '../models/LaboratoryReport.js'; // Importando o modelo LaboratoryReport
+import { LaboratoryReport } from '../models/LaboratoryReport.js';
 import { z } from 'zod';
 
-// Definindo os schemas de validação
 const createLaboratoryReportSchema = z.object({
     analysisDate: z.date(),
     registerDate: z.date(),
@@ -28,7 +27,6 @@ const getLaboratoryReportSchema = z.object({
     userId: z.number().optional(),
 });
 
-// Função para criar um novo LaboratoryReport
 const create = async (data) => {
     try {
         createLaboratoryReportSchema.parse(data);
@@ -43,7 +41,6 @@ const create = async (data) => {
     }
 };
 
-// Função para obter um LaboratoryReport
 const get = async (query) => {
     try {
         getLaboratoryReportSchema.parse(query);
@@ -61,7 +58,6 @@ const get = async (query) => {
     }
 };
 
-// Função para obter todos os LaboratoryReports
 const getAll = async () => {
     try {
         const laboratoryReports = await LaboratoryReport.findAll();
@@ -72,7 +68,6 @@ const getAll = async () => {
     }
 };
 
-// Função para atualizar um LaboratoryReport
 const update = async (id, data) => {
     try {
         const laboratoryReport = await LaboratoryReport.findByPk(id);
@@ -90,7 +85,6 @@ const update = async (id, data) => {
     }
 };
 
-// Função para remover um LaboratoryReport
 const remove = async (id) => {
     try {
         const laboratoryReport = await LaboratoryReport.findByPk(id);

@@ -1,7 +1,6 @@
-import { SoilAnalysis } from '../models/SoilAnalysis.js'; // Importando o modelo SoilAnalysis
+import { SoilAnalysis } from '../models/SoilAnalysis.js';
 import { z } from 'zod';
 
-// Definindo os schemas de validação
 const createSoilAnalysisSchema = z.object({
     date: z.date(),
     agriculturalYearId: z.number().min(1, 'O ID do ano agrícola é obrigatório'),
@@ -19,7 +18,6 @@ const getSoilAnalysisSchema = z.object({
     gridId: z.number().optional(),
 });
 
-// Função para criar uma nova SoilAnalysis
 const create = async (data) => {
     try {
         createSoilAnalysisSchema.parse(data);
@@ -34,7 +32,6 @@ const create = async (data) => {
     }
 };
 
-// Função para obter uma SoilAnalysis
 const get = async (query) => {
     try {
         getSoilAnalysisSchema.parse(query);
@@ -52,7 +49,6 @@ const get = async (query) => {
     }
 };
 
-// Função para obter todas as SoilAnalyses
 const getAll = async () => {
     try {
         const soilAnalyses = await SoilAnalysis.findAll();
@@ -63,7 +59,6 @@ const getAll = async () => {
     }
 };
 
-// Função para atualizar uma SoilAnalysis
 const update = async (id, data) => {
     try {
         const soilAnalysis = await SoilAnalysis.findByPk(id);
@@ -81,7 +76,6 @@ const update = async (id, data) => {
     }
 };
 
-// Função para remover uma SoilAnalysis
 const remove = async (id) => {
     try {
         const soilAnalysis = await SoilAnalysis.findByPk(id);

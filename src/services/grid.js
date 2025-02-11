@@ -1,8 +1,6 @@
-import { Op } from 'sequelize';
-import { Grid } from '../models/Grid.js'; // Importando o modelo Grid
+import { Grid } from '../models/Grid.js';
 import { z } from 'zod';
 
-// Definindo os schemas de validação
 const createGridSchema = z.object({
     latitude: z.string().min(1, 'A latitude é obrigatória'),
     longitude: z.string().min(1, 'A longitude é obrigatória'),
@@ -19,7 +17,6 @@ const getGridSchema = z.object({
     userId: z.number().optional(),
 });
 
-// Função para criar um novo Grid
 const create = async (data) => {
     try {
         createGridSchema.parse(data);
@@ -34,7 +31,6 @@ const create = async (data) => {
     }
 };
 
-// Função para obter um Grid
 const get = async (query) => {
     try {
         getGridSchema.parse(query);
@@ -52,7 +48,6 @@ const get = async (query) => {
     }
 };
 
-// Função para obter todos os Grids
 const getAll = async () => {
     try {
         const grids = await Grid.findAll();
@@ -63,7 +58,6 @@ const getAll = async () => {
     }
 };
 
-// Função para atualizar um Grid
 const update = async (id, data) => {
     try {
         const grid = await Grid.findByPk(id);
@@ -81,7 +75,6 @@ const update = async (id, data) => {
     }
 };
 
-// Função para remover um Grid
 const remove = async (id) => {
     try {
         const grid = await Grid.findByPk(id);

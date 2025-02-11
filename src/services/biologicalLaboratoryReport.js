@@ -1,7 +1,6 @@
-import { BiologicalLaboratoryReport } from '../models/BiologicalLaboratoryReport.js'; // Importando o modelo BiologicalLaboratoryReport
+import { BiologicalLaboratoryReport } from '../models/BiologicalLaboratoryReport.js';
 import { z } from 'zod';
 
-// Definindo os schemas de validação
 const createBiologicalLaboratoryReportSchema = z.object({
     analysisDate: z.date(),
     registerDate: z.date(),
@@ -25,7 +24,6 @@ const getBiologicalLaboratoryReportSchema = z.object({
     userId: z.number().optional(),
 });
 
-// Função para criar um novo BiologicalLaboratoryReport
 const create = async (data) => {
     try {
         createBiologicalLaboratoryReportSchema.parse(data);
@@ -40,7 +38,6 @@ const create = async (data) => {
     }
 };
 
-// Função para obter um BiologicalLaboratoryReport
 const get = async (query) => {
     try {
         getBiologicalLaboratoryReportSchema.parse(query);
@@ -58,7 +55,6 @@ const get = async (query) => {
     }
 };
 
-// Função para obter todos os BiologicalLaboratoryReports
 const getAll = async () => {
     try {
         const biologicalLaboratoryReports = await BiologicalLaboratoryReport.findAll();
@@ -69,7 +65,6 @@ const getAll = async () => {
     }
 };
 
-// Função para atualizar um BiologicalLaboratoryReport
 const update = async (id, data) => {
     try {
         const biologicalLaboratoryReport = await BiologicalLaboratoryReport.findByPk(id);
@@ -87,7 +82,6 @@ const update = async (id, data) => {
     }
 };
 
-// Função para remover um BiologicalLaboratoryReport
 const remove = async (id) => {
     try {
         const biologicalLaboratoryReport = await BiologicalLaboratoryReport.findByPk(id);

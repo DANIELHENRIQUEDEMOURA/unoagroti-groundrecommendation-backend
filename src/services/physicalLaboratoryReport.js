@@ -1,7 +1,6 @@
-import { PhysicalLaboratoryReport } from '../models/PhysicalLaboratoryReport.js'; // Importando o modelo PhysicalLaboratoryReport
+import { PhysicalLaboratoryReport } from '../models/PhysicalLaboratoryReport.js';
 import { z } from 'zod';
 
-// Definindo os schemas de validação
 const createPhysicalLaboratoryReportSchema = z.object({
     analysisDate: z.date(),
     registerDate: z.date(),
@@ -23,7 +22,6 @@ const getPhysicalLaboratoryReportSchema = z.object({
     userId: z.number().optional(),
 });
 
-// Função para criar um novo PhysicalLaboratoryReport
 const create = async (data) => {
     try {
         createPhysicalLaboratoryReportSchema.parse(data);
@@ -38,7 +36,6 @@ const create = async (data) => {
     }
 };
 
-// Função para obter um PhysicalLaboratoryReport
 const get = async (query) => {
     try {
         getPhysicalLaboratoryReportSchema.parse(query);
@@ -56,7 +53,6 @@ const get = async (query) => {
     }
 };
 
-// Função para obter todos os PhysicalLaboratoryReports
 const getAll = async () => {
     try {
         const physicalLaboratoryReports = await PhysicalLaboratoryReport.findAll();
@@ -67,7 +63,6 @@ const getAll = async () => {
     }
 };
 
-// Função para atualizar um PhysicalLaboratoryReport
 const update = async (id, data) => {
     try {
         const physicalLaboratoryReport = await PhysicalLaboratoryReport.findByPk(id);
@@ -85,7 +80,6 @@ const update = async (id, data) => {
     }
 };
 
-// Função para remover um PhysicalLaboratoryReport
 const remove = async (id) => {
     try {
         const physicalLaboratoryReport = await PhysicalLaboratoryReport.findByPk(id);
