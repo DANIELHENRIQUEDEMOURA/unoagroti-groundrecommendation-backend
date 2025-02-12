@@ -23,6 +23,15 @@ const loginUserSchema = z.object({
     path: ['email'], 
 });
 
+const getUserSchema = z.object({
+    id: z.number().int().positive().optional(),
+    username: z.string().min(5, 'Username must be at least 5 characters').optional(),
+    email: z.string().email('Invalid email').optional(),
+}).refine((data) => data.email || data.username || data.id, {
+    message: 'Email or username or id is required',
+    path: ['email'], 
+});
+
 export type UserInterface = {
     username: string;
     email: string;
@@ -120,13 +129,26 @@ const login = async ({ email, username, password }: UserInterfaceLogin) => {
     }
 };
 
+const get = async (query: {id?: number, username?: string, email?: string}) => {
+    try {
+        getUserSchema.parse(query);
+        const user = await User.findOne({ where: query });
+        return { success: true, data: user };
+    } catch (error) {
+        console.log(error);
+        return { success: false, error: 'Internal server error' };
+    }
+}
+        
 export const userServices = {
     login,
     create,
+    get
 }
 
 export {
     login,
     create,
+    get
  };
 
