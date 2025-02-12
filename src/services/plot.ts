@@ -82,9 +82,10 @@ const get = async ({id, identifier, farmId}: PlotQuery) => {
     }
 };
 
-const getAll = async () => {
+const getAll = async (query: PlotQuery) => {
     try {
-        const plots = await Plot.findAll();
+        getPlotSchema.parse(query);
+        const plots = await Plot.findAll({where: query});
         return { success: true, data: plots };
     } catch (error) {
         console.log(error);

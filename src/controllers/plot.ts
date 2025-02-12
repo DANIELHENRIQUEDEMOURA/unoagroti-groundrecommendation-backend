@@ -37,7 +37,7 @@ const get = async (req: Request, res: Response): Promise<void> => {
 
 const getAll = async (req: Request, res: Response): Promise<void> => {
     try {
-        const response = await plotServices.getAll();
+        const response = await plotServices.getAll(req.query);
         if (response.success) {
             res.status(200).send(response);
             return;
