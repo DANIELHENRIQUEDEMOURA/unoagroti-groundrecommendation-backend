@@ -66,9 +66,10 @@ const get = async (query: GridQuery) => {
     }
 };
 
-const getAll = async () => {
+const getAll = async (query: GridQuery) => {
     try {
-        const grids = await Grid.findAll();
+        getGridSchema.parse(query);
+        const grids = await Grid.findAll({where: query});
         return { success: true, data: grids };
     } catch (error) {
         console.log(error);
