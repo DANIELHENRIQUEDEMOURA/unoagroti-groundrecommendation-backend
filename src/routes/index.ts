@@ -7,7 +7,7 @@ import { PlotController } from "../controllers/plot.js";
 import { GridController } from "../controllers/grid.js";
 import { AgriculturalYearController } from "../controllers/agriculturaYear.js";    
 import { LaboratoryReportController } from "../controllers/laboratoryReport.js";
-import { PhysicalLaboratoryReportController } from "../controllers/physicallLaboratory.js";
+import { PhysicalLaboratoryReportController } from "../controllers/physicalLaboratory.js";
 import { BiologicalLaboratoryReportController } from "../controllers/biologicalLaboratory.js";
 import { SoilAnalysisController } from "../controllers/soilAnalysis.js";
 import { SoilSampleController } from "../controllers/soilSample.js";
@@ -16,9 +16,11 @@ const routes = Router();
 
 routes.post('/login', userController.login);
 routes.post('/register', userController.create);
+
 routes.post('/farm', checkTokenMiddleware, validatePermission, FarmController.create);
 routes.get('/farm', checkTokenMiddleware, validatePermission, FarmController.getAll);
 routes.get('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.get);
+routes.get('/farm/by-user', checkTokenMiddleware, validatePermission, FarmController.getByUserId);
 routes.patch('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.update);
 routes.delete('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.remove);
 
@@ -31,30 +33,35 @@ routes.delete('/plot/:id', checkTokenMiddleware, validatePermission, PlotControl
 routes.post('/grid', checkTokenMiddleware, validatePermission, GridController.create);
 routes.get('/grid', checkTokenMiddleware, validatePermission, GridController.getAll);
 routes.get('/grid/:id', checkTokenMiddleware, validatePermission, GridController.get);
+routes.get('/grid/by-user', checkTokenMiddleware, validatePermission, GridController.getByUserId);
 routes.patch('/grid/:id', checkTokenMiddleware, validatePermission, GridController.update);
 routes.delete('/grid/:id', checkTokenMiddleware, validatePermission, GridController.remove);
 
 routes.post('/agricultural-year', checkTokenMiddleware, validatePermission, AgriculturalYearController.create);
 routes.get('/agricultural-year', checkTokenMiddleware, validatePermission, AgriculturalYearController.getAll);
 routes.get('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.get);
+routes.get('/agricultural-year/by-user', checkTokenMiddleware, validatePermission, AgriculturalYearController.getByUserId);
 routes.patch('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.update);
 routes.delete('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.remove);
 
 routes.post('/laboratory-report', checkTokenMiddleware, validatePermission, LaboratoryReportController.create);
 routes.get('/laboratory-report', checkTokenMiddleware, validatePermission, LaboratoryReportController.getAll);
 routes.get('/laboratory-report/:id', checkTokenMiddleware, validatePermission, LaboratoryReportController.get);
+routes.get('/laboratory-report/by-user', checkTokenMiddleware, validatePermission, LaboratoryReportController.getByUserId);
 routes.patch('/laboratory-report/:id', checkTokenMiddleware, validatePermission, LaboratoryReportController.update);
 routes.delete('/laboratory-report/:id', checkTokenMiddleware, validatePermission, LaboratoryReportController.remove);
 
 routes.post('/physical-laboratory-report', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.create);
 routes.get('/physical-laboratory-report', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.getAll);
 routes.get('/physical-laboratory-report/:id', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.get);
+routes.get('/physical-laboratory-report/by-user', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.getByUserId);
 routes.patch('/physical-laboratory-report/:id', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.update);
 routes.delete('/physical-laboratory-report/:id', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.remove);
 
 routes.post('/biological-laboratory-report', checkTokenMiddleware, validatePermission, BiologicalLaboratoryReportController.create);
 routes.get('/biological-laboratory-report', checkTokenMiddleware, validatePermission, BiologicalLaboratoryReportController.getAll);
 routes.get('/biological-laboratory-report/:id', checkTokenMiddleware, validatePermission, BiologicalLaboratoryReportController.get);
+routes.get('/biological-laboratory-report/by-user', checkTokenMiddleware, validatePermission, BiologicalLaboratoryReportController.getByUserId);
 routes.patch('/biological-laboratory-report/:id', checkTokenMiddleware, validatePermission, BiologicalLaboratoryReportController.update);
 routes.delete('/biological-laboratory-report/:id', checkTokenMiddleware, validatePermission, BiologicalLaboratoryReportController.remove);
 
