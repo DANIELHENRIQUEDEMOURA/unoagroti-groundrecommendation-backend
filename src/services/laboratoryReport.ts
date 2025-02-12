@@ -86,9 +86,10 @@ const get = async ({id, gridId, userId}: LaboratoryReportQuery) => {
     }
 };
 
-const getAll = async () => {
+const getAll = async (query: LaboratoryReportQuery) => {
     try {
-        const laboratoryReports = await LaboratoryReport.findAll();
+        getLaboratoryReportSchema.parse(query);
+        const laboratoryReports = await LaboratoryReport.findAll({where: query});
         return { success: true, data: laboratoryReports };
     } catch (error) {
         console.log(error);
