@@ -104,6 +104,7 @@ PhysicalLaboratoryReport.init({
     timestamps: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
+    tableName: 'physical_laboratory_report',
     sequelize: database,
   }
 );

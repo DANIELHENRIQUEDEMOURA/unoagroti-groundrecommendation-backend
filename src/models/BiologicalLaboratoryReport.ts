@@ -119,6 +119,7 @@ BiologicalLaboratoryReport.init(
     timestamps: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
+    tableName: 'biological_laboratory_report',
     sequelize: database,
   }
 );

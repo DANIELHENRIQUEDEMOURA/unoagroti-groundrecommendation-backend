@@ -140,6 +140,7 @@ LaboratoryReport.init(
     timestamps: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
+    tableName: 'laboratory_report',
     sequelize: database,
   }
 );

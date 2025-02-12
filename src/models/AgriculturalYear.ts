@@ -84,6 +84,7 @@ AgriculturalYear.init(
     timestamps: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
+    tableName: 'agricultural_year',
     sequelize: database,
   }
 );
