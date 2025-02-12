@@ -11,17 +11,7 @@ export interface CustomRequest extends Request {
 
 const checkTokenMiddleware = (req: CustomRequest, res: Response, next: NextFunction): void => {
     try {
-        const authHeader = req.headers['authorization'];
-        if (!authHeader) {
-            res.status(401).send({
-                type: 'error',
-                message: 'Authorization header is missing'
-            });
-            return;
-        }
-
-        const [,token] = authHeader.split(' ');
-
+        const token = req.headers['authorization'] ? req.headers['authorization'].split(' ')[1] : req.cookies['token'];
         if (!token) {
             res.status(401).send({
                 type: 'error',
@@ -30,7 +20,7 @@ const checkTokenMiddleware = (req: CustomRequest, res: Response, next: NextFunct
             return;
         }
 
-        jwt.verify(token, process.env.JWT_SECRET || 'Secret', (err, decoded) => {
+        jwt.verify(token, process.env.JWT_SECRET || 'Secret', (err: Error | null, decoded: any) => {
             if (err) {
                 res.status(403).send({
                     type: 'error',

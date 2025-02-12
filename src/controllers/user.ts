@@ -62,11 +62,17 @@ const login = async (req: Request, res: Response): Promise<any> => {
         const result = await userServices.login(data);
 
         if (result.success) {
-            return res.status(200).send({
-                type: 'success',
-                message: 'Login successful',
-                data: result.data
+            res.cookie("token", result.data?.token, {
+                httpOnly: true,
+                secure: true,
+                sameSite: "strict",
+                maxAge: 60 * 60 * 1000,
             });
+            
+            return res.status(200).json({
+                success: true,
+                message: 'Login successful',
+            })
         } else {
             if (result.error === 'User not found' || result.error === 'Invalid credentials') {
                 return res.status(401).send({
