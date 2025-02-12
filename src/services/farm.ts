@@ -9,27 +9,21 @@ const createFarmSchema = z.object({
 });
 
 const getFarmSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
-        message: "The id must be numeric",
-    }).optional(),
+    id: z.number().min(1, 'The id must be greater than 0').optional(),
     name: z.string().min(3, 'The name must have at least 3 characters').optional(),
     owner: z.string().min(3, 'The owner must have at least 3 characters').optional(),
     city: z.string().min(3, 'The city must have at least 3 characters').optional(),
 })
 
 const updateFarmSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
-        message: "The id must be numeric",
-    }),
+    id: z.number().min(1, 'The id must be greater than 0'),
     name: z.string().min(3, 'The name must have at least 3 characters').optional(),
     owner: z.string().min(3, 'The owner must have at least 3 characters').optional(),
     city: z.string().min(3, 'The city must have at least 3 characters').optional(),
 });
 
 const deleteFarmSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
-        message: "The id must be numeric",
-    }),
+    id: z.number().min(1, 'The id must be greater than 0'),
 });
 
 export type FarmInterface = {
@@ -84,7 +78,7 @@ const get = async ({id, userId, name, owner, city }: FarmQuery) => {
         if (!farmExists) {
             return { success: false, error: 'Farm not found' };
         } else {
-            return { success: false, data: farmExists };
+            return { success: true, data: farmExists };
         }
     } catch (error) {
         console.log(error)
@@ -102,7 +96,7 @@ const getAll = async (query: FarmQuery) => {
         if (!farmExists) {
             return { success: false, error: 'Farm not found' };
         } else {
-            return { success: false, data: farmExists };
+            return { success: true, data: farmExists };
         }
     } catch (error) {
         console.log(error)

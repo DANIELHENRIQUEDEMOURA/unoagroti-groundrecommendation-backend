@@ -4,13 +4,13 @@ import { Request, Response } from 'express';
 import { CustomRequest } from '../utils/middleware.js';
 import { userServices } from '../services/user.js';
 
-const create = async (req: Request, res: Response): Promise<void> => {
+const create = async (req: CustomRequest, res: Response): Promise<void> => {
     try {
-        if (!req.body.user) {
+        if (!req.user) {
             res.status(401).send({ success: false, error: 'Unauthorized' });
             return;
         }
-        const userEmail = req.body.user.email
+        const userEmail = req.user.email
         const user = await User.findOne({
             where: {
                 email: userEmail,
@@ -20,7 +20,7 @@ const create = async (req: Request, res: Response): Promise<void> => {
             res.status(400).send({ success: false, error: 'User not found' });
             return;
         }
-        const userId = user.id
+        const userId = user.dataValues.id
         const response =  await farmServices.create({...req.body, userId})
         if(response.success) {
             res.status(200).send(response);
