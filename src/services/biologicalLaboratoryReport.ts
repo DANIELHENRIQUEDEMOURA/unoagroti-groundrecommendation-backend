@@ -80,9 +80,10 @@ const get = async (query: BiologicalLaboratoryReportQuery) => {
     }
 };
 
-const getAll = async () => {
+const getAll = async (query: BiologicalLaboratoryReportQuery) => {
     try {
-        const biologicalLaboratoryReports = await BiologicalLaboratoryReport.findAll();
+        getBiologicalLaboratoryReportSchema.parse(query);
+        const biologicalLaboratoryReports = await BiologicalLaboratoryReport.findAll({where: query});
         return { success: true, data: biologicalLaboratoryReports };
     } catch (error) {
         console.log(error);
