@@ -95,9 +95,10 @@ const get = async ({id, userId, name, owner, city }: FarmQuery) => {
     }
 };
 
-const getAll = async () => {
+const getAll = async (query: FarmQuery) => {
     try {
-        const farmExists = await Farm.findAll();
+        getFarmSchema.parse(query);
+        const farmExists = await Farm.findAll({where: query});
         if (!farmExists) {
             return { success: false, error: 'Farm not found' };
         } else {
