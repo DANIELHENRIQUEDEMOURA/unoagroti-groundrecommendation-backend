@@ -4,7 +4,7 @@ import { Model, DataTypes, Optional } from "sequelize";
 interface UserAttributes {
     id: number;
     password: string;
-    lastAuth: Date;
+    lastAuth: string;
     admin: boolean;
     staff: boolean;
     active: boolean;
@@ -18,7 +18,7 @@ interface UserCreationAttributes extends Optional<UserAttributes, 'id'> {}
 class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
     public id!: number;
     public password!: string;
-    public lastAuth!: Date;
+    public lastAuth!: string;
     public admin!: boolean;
     public staff!: boolean;
     public active!: boolean;
@@ -78,7 +78,8 @@ User.init({
     timestamps: true,
     createdAt: 'created_at',
     updatedAt: 'updated_at',
-    sequelize: database,
+    sequelize: database, 
+    tableName: 'users'
   }
 );
 

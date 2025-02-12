@@ -16,9 +16,11 @@ const createUserSchema = z.object({
 
 const loginUserSchema = z.object({
     username: z.string().min(5, 'Username must be at least 5 characters').optional(),
-    email: z.string().email('Invalid email').optional(),
-    password: z.string().min(8, 'Invalid password'),
-}).refine((data) => data.email || data.username, {
+    email: z.string().optional(),
+    password: z.string().min(8, 'Password must be at least 8 characters long'),
+}).refine((data) => {
+    return data.email || data.username ? true : false;
+}, {
     message: 'Email or username is required',
     path: ['email'], 
 });
@@ -63,7 +65,8 @@ const create = async ({ email, username, password, name }: UserInterface) => {
         if (!userExists) {
             const saltRounds = parseInt(process.env.SALT_ROUNDS_PASSWORD || '10');
             const hashedPassword = await bcrypt.hash(password, saltRounds);
-            const response = await User.create({ username, email, password: hashedPassword, name, lastAuth: new Date(), admin: false, staff: false, active: true});
+            const [currentDate, currentTime] = new Date().toISOString().split('T');
+            const response = await User.create({ username, email, password: hashedPassword, name, lastAuth: `${currentDate} ${currentTime}`, admin: false, staff: false, active: true});
 
             if (response instanceof User) {
                 return { success: true, userId: response.id };
@@ -90,23 +93,20 @@ const login = async ({ email, username, password }: UserInterfaceLogin) => {
 
         if(email) conditions.push({email})
         if(username) conditions.push({username})
-        
         const user = conditions.length ? await User.findOne({
             where: {
                     [Op.or]: conditions
             }
-        }) : false ;
-
-        if (!user) {
+        }) : null ;
+        if (!user || !user.dataValues) {
             return { success: false, error: 'User not found' };
         }
-
-        const isPasswordValid = await bcrypt.compare(password, user.password);
+        const isPasswordValid = await bcrypt.compare(password, user.dataValues.password);
         if (!isPasswordValid) {
             return { success: false, error: 'Invalid credentials' };
         }
 
-        const token = jwt.sign({ email: user.email, username: user.username }, process.env.JWT_SECRET || 'Secret', {
+        const token = jwt.sign({ email: user.dataValues.email, username: user.dataValues.username }, process.env.JWT_SECRET || 'Secret', {
             expiresIn: '1h',
         });
 
@@ -115,8 +115,8 @@ const login = async ({ email, username, password }: UserInterfaceLogin) => {
             data: {
                 token,
                 user: {
-                    username: username,
-                    email: email
+                    username: user.dataValues.username,
+                    email: user.dataValues.email
                 }
             }
         };
