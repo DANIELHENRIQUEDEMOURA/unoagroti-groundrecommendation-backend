@@ -74,9 +74,10 @@ const get = async (query: AgriculturalYearQuery) => {
     }
 };
 
-const getAll = async () => {
+const getAll = async (query: AgriculturalYearQuery) => {
     try {
-        const agriculturalYears = await AgriculturalYear.findAll();
+        getAgriculturalYearSchema.parse(query);
+        const agriculturalYears = await AgriculturalYear.findAll({ where: query });
         return { success: true, data: agriculturalYears };
     } catch (error) {
         console.log(error);
