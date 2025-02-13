@@ -2,10 +2,22 @@ import { agriculturalYearServices } from '../services/agriculturalYear.js';
 import { Request, Response } from 'express';
 import { userServices } from '../services/user.js';
 import { CustomRequest } from '../utils/middleware.js';
+import { User } from '../models/User.js';
 
-const create = async (req: Request, res: Response): Promise<void> => {
+const create = async (req: CustomRequest, res: Response): Promise<void> => {
     try {
-        const response = await agriculturalYearServices.create(req.body);
+        const email = req.user?.email;
+        if (!email) {
+            res.status(401).send({ success: false, error: 'Unauthorized' });
+            return;
+        }
+        const user = await userServices.get({email});
+        if (!user || !user.data) {
+            res.status(404).send({ success: false, error: 'User not found' });
+            return;
+        }
+        const userId = user.data.id
+        const response = await agriculturalYearServices.create({...req.body, userId});
         if (response.success) {
             res.status(201).send(response);
             return;
