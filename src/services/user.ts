@@ -133,7 +133,15 @@ const get = async (query: {id?: number, username?: string, email?: string}) => {
     try {
         getUserSchema.parse(query);
         const user = await User.findOne({ where: query });
-        return { success: true, data: user };
+        return { success: true, data: {
+            id: user?.dataValues.id,
+            username: user?.dataValues.username,
+            email: user?.dataValues.email,
+            name: user?.dataValues.name,
+            lastAuth: user?.dataValues.lastAuth,
+            admin: user?.dataValues.admin,
+            staff: user?.dataValues.staff,
+        } };
     } catch (error) {
         console.log(error);
         return { success: false, error: 'Internal server error' };

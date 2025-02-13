@@ -39,8 +39,8 @@ routes.delete('/grid/:id', checkTokenMiddleware, validatePermission, GridControl
 
 routes.post('/agricultural-year', checkTokenMiddleware, validatePermission, AgriculturalYearController.create);
 routes.get('/agricultural-year', checkTokenMiddleware, validatePermission, AgriculturalYearController.getAll);
-routes.get('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.get);
 routes.get('/agricultural-year/by-user', checkTokenMiddleware, validatePermission, AgriculturalYearController.getByUserId);
+routes.get('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.get);
 routes.patch('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.update);
 routes.delete('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.remove);
 
