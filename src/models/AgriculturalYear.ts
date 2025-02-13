@@ -11,7 +11,6 @@ interface AgriculturalYearAttributes {
     harvestDate: Date;
     hasvestBags: number;
     seed: string;
-    plotId: number;
     userId: number;
 }
 
@@ -24,7 +23,6 @@ class AgriculturalYear extends Model<AgriculturalYearAttributes, AgriculturalYea
     public harvestDate!: Date;
     public hasvestBags!: number;
     public seed!: string;
-    public plotId!: number;
     public userId!: number;
 }
 
@@ -59,15 +57,6 @@ AgriculturalYear.init(
         field: 'seed',
         type: DataTypes.STRING,
         allowNull: false,
-    },
-    plotId: {
-        field: 'plot_id',
-        type: DataTypes.INTEGER,
-        allowNull: false,
-        references: {
-            model: Plot,
-            key: 'id',
-        },
     },
     userId: {
         field: 'user_id',

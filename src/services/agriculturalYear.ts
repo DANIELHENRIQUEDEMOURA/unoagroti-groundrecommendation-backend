@@ -3,15 +3,10 @@ import { z } from 'zod';
 
 const createAgriculturalYearSchema = z.object({
     platationType: z.string().min(1, 'O tipo de plantação é obrigatório'),
-    platationDate: z.date().refine(date => date <= new Date(), {
-        message: 'A data de plantação deve ser no passado ou presente',
-    }),
-    harvestDate: z.date().refine(date => date > new Date(), {
-        message: 'A data de colheita deve ser no futuro',
-    }),
+    platationDate: z.date(),
+    harvestDate: z.date(),
     hasvestBags: z.number().min(1, 'O número de sacas de colheita deve ser maior que 0'),
     seed: z.string().min(1, 'A semente é obrigatória'),
-    plotId: z.number().min(1, 'O ID do plot é obrigatório'),
     userId: z.number().min(1, 'O ID do usuário é obrigatório'),
 });
 
@@ -19,7 +14,6 @@ const getAgriculturalYearSchema = z.object({
     id: z.string().refine((val) => !isNaN(Number(val)), {
         message: "O ID deve ser numérico",
     }).optional(),
-    plotId: z.number().optional(),
     userId: z.number().optional(),
 });
 
@@ -29,20 +23,23 @@ export type AgriculturalYearInterface = {
     harvestDate: Date;
     hasvestBags: number;
     seed: string;
-    plotId: number;
     userId: number;
 }
 
 export type AgriculturalYearQuery = {
     id?: number;
-    plotId?: number;
     userId?: number;
 }
 
-const create = async ({platationType, platationDate, harvestDate, hasvestBags, seed, plotId, userId}: AgriculturalYearInterface) => {
+const create = async ({platationType, platationDate, harvestDate, hasvestBags, seed, userId}: AgriculturalYearInterface) => {
     try {
-        createAgriculturalYearSchema.parse({platationType, platationDate, harvestDate, hasvestBags, seed, plotId, userId});
-        const response = await AgriculturalYear.create({platationType, platationDate, harvestDate, hasvestBags, seed, plotId, userId});
+        platationDate = new Date(platationDate);
+        harvestDate = new Date(harvestDate);
+        createAgriculturalYearSchema.parse({platationType, platationDate, harvestDate, hasvestBags, seed, userId});
+        platationDate = new Date(platationDate).toISOString().split('T').join(' ') as unknown as Date;
+        harvestDate = new Date(harvestDate).toISOString().split('T').join(' ') as unknown as Date;
+        console.log({platationDate, harvestDate});
+        const response = await AgriculturalYear.create({platationType, platationDate, harvestDate, hasvestBags, seed, userId});
         if (response instanceof AgriculturalYear) {
             return { success: true, id: response.id };
         } else {
@@ -85,13 +82,13 @@ const getAll = async (query: AgriculturalYearQuery) => {
     }
 };
 
-const update = async (id: number, {platationType, platationDate, harvestDate, hasvestBags, seed, plotId, userId}: AgriculturalYearInterface) => {
+const update = async (id: number, {platationType, platationDate, harvestDate, hasvestBags, seed, userId}: AgriculturalYearInterface) => {
     try {
         const agriculturalYear = await AgriculturalYear.findByPk(id);
         if (!agriculturalYear) {
             return { success: false, error: 'Ano agrícola não encontrado' };
         }
-        await agriculturalYear.update({platationType, platationDate, harvestDate, hasvestBags, seed, plotId, userId});
+        await agriculturalYear.update({platationType, platationDate, harvestDate, hasvestBags, seed, userId});
         return { success: true, message: 'Ano agrícola atualizado com sucesso' };
     } catch (error) {
         console.log(error);
