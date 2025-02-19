@@ -1,3 +1,4 @@
+import { Op } from 'sequelize';
 import { Plot } from '../models/Plot.js';
 import { z } from 'zod';
 
@@ -8,17 +9,17 @@ const createPlotSchema = z.object({
     currentCulture: z.string().min(1, 'A cultura atual é obrigatória'),
     numberOfPlanting: z.number().min(0, 'O número de plantios deve ser maior ou igual a 0'),
     prntApplied: z.number().min(0, 'O PRNT aplicado deve ser maior ou igual a 0'),
-    predecessorCulture: z.string().min(1, 'A cultura predecessora é obrigatória'),
+    previousCulture: z.string().min(1, 'A cultura predecessora é obrigatória'),
     yieldExpect: z.number().min(0, 'O rendimento esperado deve ser maior ou igual a 0'),
     yieldActual: z.number().min(0, 'O rendimento atual deve ser maior ou igual a 0'),
     areaCondition: z.string().min(1, 'A condição da área é obrigatória'),
     managementSystem: z.string().min(1, 'O sistema de gestão é obrigatório'),
     farmId: z.number().min(1, 'O ID da fazenda é obrigatório'),
-    agriculturalYear: z.number().min(2000, 'O ano agrícola deve ser maior ou igual a 2000'),
+    agriculturalYear: z.number().min(1, 'O ano agrícola deve é invalido'),
 });
 
 const getPlotSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
+    id: z.number().refine((val) => !isNaN(Number(val)), {
         message: "O ID deve ser numérico",
     }).optional(),
     identifier: z.string().optional(),
@@ -32,7 +33,7 @@ export type PlotInterface = {
     currentCulture: string;
     numberOfPlanting: number;
     prntApplied: number;
-    predecessorCulture: string;
+    previousCulture: string;
     yieldExpect: number;
     yieldActual: number;
     areaCondition: string;
@@ -47,10 +48,10 @@ export type PlotQuery = {
     farmId?: number;
 }
 
-const create = async ({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, predecessorCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear}: PlotInterface) => {
+const create = async ({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, previousCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear}: PlotInterface) => {
     try {
-        createPlotSchema.parse({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, predecessorCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear});
-        const response = await Plot.create({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, predecessorCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear});
+        createPlotSchema.parse({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, previousCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear});
+        const response = await Plot.create({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, previousCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear});
         if (response instanceof Plot) {
             return { success: true, id: response.id };
         } else {
@@ -68,7 +69,15 @@ const create = async ({identifier, areaHectare, plantDensityHectare, currentCult
 const get = async ({id, identifier, farmId}: PlotQuery) => {
     try {
         getPlotSchema.parse({id, identifier, farmId});
-        const plot = await Plot.findOne({ where: {id, identifier, farmId} });
+        const where: {id?: number, identifier?: { [Op.like]: string }, farmId?: number} = {}
+        id && (where.id = id)
+        farmId && (where.farmId = farmId)
+        if (identifier) {
+            where.identifier = {
+                [Op.like]: `%${identifier}%`
+            }
+        }
+        const plot = await Plot.findOne({ where });
         if (!plot) {
             return { success: false, error: 'Plot não encontrado' };
         }
@@ -85,7 +94,11 @@ const get = async ({id, identifier, farmId}: PlotQuery) => {
 const getAll = async (query: PlotQuery) => {
     try {
         getPlotSchema.parse(query);
-        const plots = await Plot.findAll({where: query});
+        const where: {id?: number, identifier?: { [Op.like]: string }, farmId?: number} = {}
+        if (query.id) where.id = query.id
+        if (query.identifier) where.identifier = { [Op.like]: `%${query.identifier}%` }
+        if (query.farmId) where.farmId = query.farmId
+        const plots = await Plot.findAll({where});
         return { success: true, data: plots };
     } catch (error) {
         console.log(error);
@@ -93,13 +106,13 @@ const getAll = async (query: PlotQuery) => {
     }
 };
 
-const update = async (id: number, {identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, predecessorCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear}: PlotInterface) => {
+const update = async (id: number, {identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, previousCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear}: PlotInterface) => {
     try {
         const plot = await Plot.findByPk(id);
         if (!plot) {
             return { success: false, error: 'Plot não encontrado' };
         }
-        await plot.update({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, predecessorCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear});
+        await plot.update({identifier, areaHectare, plantDensityHectare, currentCulture, numberOfPlanting, prntApplied, previousCulture, yieldExpect, yieldActual, areaCondition, managementSystem, farmId, agriculturalYear});
         return { success: true, message: 'Plot atualizado com sucesso' };
     } catch (error) {
         console.log(error);

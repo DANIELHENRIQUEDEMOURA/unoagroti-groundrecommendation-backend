@@ -10,7 +10,7 @@ interface PlotAttributes {
     currentCulture: string;
     numberOfPlanting: number;
     prntApplied: number;
-    predecessorCulture: string;
+    previousCulture: string;
     yieldExpect: number;
     yieldActual: number;
     areaCondition: string;
@@ -29,7 +29,7 @@ class Plot extends Model<PlotAttributes, PlotCreationAttributes> implements Plot
     public currentCulture!: string;
     public numberOfPlanting!: number;
     public prntApplied!: number;
-    public predecessorCulture!: string;
+    public previousCulture!: string;
     public yieldExpect!: number;
     public yieldActual!: number;
     public areaCondition!: string;
@@ -74,7 +74,7 @@ Plot.init({
         type: DataTypes.FLOAT,
         allowNull: false,
     },
-    predecessorCulture: {
+    previousCulture: {
         field: 'predecessor_culture',
         type: DataTypes.STRING,
         allowNull: false,
