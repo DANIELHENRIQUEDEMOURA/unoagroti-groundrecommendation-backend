@@ -1,6 +1,8 @@
 import { Op } from 'sequelize';
 import { Farm } from '../models/Farm.js';
 import { z } from 'zod';
+import { Grid } from '../models/Grid.js';
+import { Plot } from '../models/Plot.js';
 
 const createFarmSchema = z.object({
     name: z.string().min(3, 'The name must have at least 3 characters'),
@@ -23,6 +25,10 @@ const updateFarmSchema = z.object({
 });
 
 const deleteFarmSchema = z.object({
+    id: z.number().min(1, 'The id must be greater than 0'),
+});
+
+const getGridSchema = z.object({
     id: z.number().min(1, 'The id must be greater than 0'),
 });
 
@@ -91,8 +97,13 @@ const get = async ({id, userId, name, owner, city }: FarmQuery) => {
 
 const getAll = async (query: FarmQuery) => {
     try {
-        getFarmSchema.parse(query);
-        const farmExists = await Farm.findAll({where: query});
+        const queryObject: { name?: { [Op.like]: string } | string, userId?: number, owner?: string, city?: string } = getFarmSchema.parse(query);
+        if (queryObject.name) {
+            queryObject.name = {
+                [Op.like]: `%${queryObject.name}%`
+            }
+        }
+        const farmExists = await Farm.findAll({where: queryObject});
         if (!farmExists) {
             return { success: false, error: 'Farm not found' };
         } else {
@@ -100,9 +111,41 @@ const getAll = async (query: FarmQuery) => {
         }
     } catch (error) {
         console.log(error)
+        if (error instanceof z.ZodError) {
+            return { success: false, error: error.errors };
+        }
         return { success: false, error: 'Internal server error' };
     }
 };
+
+const getByGridId = async (gridId: number) => {
+    try {
+        getGridSchema.parse({id: gridId});
+        const grid = await Grid.findByPk(gridId, {
+            include: [{
+                model: Plot,
+                required: true,
+                include: [{
+                    model: Farm,
+                    required: true
+                }]
+            }]
+        });
+        if (!grid) {
+            return { success: false, error: 'Grid not found' };
+        } else {
+            return { success: true, data: grid };
+        }
+    } catch (error) {
+        console.log(error)
+        if (error instanceof z.ZodError) {
+            return { success: false, error: error.errors };
+        }
+        return { success: false, error: 'Internal server error' };
+    }
+};
+
+
 
 const update = async ({ id, name, owner, city }: FarmQuery) => {
     try {
@@ -145,7 +188,8 @@ export const farmServices = {
     get,
     getAll,
     update,
-    remove
+    remove,
+    getByGridId
 };
 
 export {
@@ -153,5 +197,6 @@ export {
     get,
     getAll,
     update,
-    remove
+    remove,
+    getByGridId
 };

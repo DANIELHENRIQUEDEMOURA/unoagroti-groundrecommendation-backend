@@ -97,6 +97,23 @@ const getByUserId = async (req: CustomRequest, res: Response): Promise<void> => 
     }
 };
 
+const getByGridId = async (req: CustomRequest, res: Response): Promise<void> => {
+    try {
+        const response = await farmServices.getByGridId(Number(req.params.id));
+        if (response.success) {
+            res.status(200).send(response);
+            return;
+        } else {
+            res.status(404).send(response);
+            return;
+        }
+    } catch (error) {
+        console.log(error);
+        res.status(500).send('Internal server error');
+        return;
+    }
+};
+
 const update = async (req: Request, res: Response): Promise<void> => {
     try {
         const response = await farmServices.update({ ...req.body, id: Number(req.params.id) });
@@ -131,5 +148,5 @@ const remove = async (req: Request, res: Response): Promise<void> => {
     }
 };
 
-export { create, get, getAll, update, remove, getByUserId };
-export const FarmController = { create, get, getAll, update, remove, getByUserId };
+export { create, get, getAll, update, remove, getByUserId, getByGridId };
+export const FarmController = { create, get, getAll, update, remove, getByUserId, getByGridId };
