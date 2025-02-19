@@ -15,9 +15,7 @@ const createPhysicalLaboratoryReportSchema = z.object({
 });
 
 const getPhysicalLaboratoryReportSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
-        message: "O ID deve ser numérico",
-    }).optional(),
+    id: z.number().optional(),
     gridId: z.number().optional(),
     userId: z.number().optional(),
 });
@@ -43,7 +41,12 @@ export type PhysicalLaboratoryReportQuery = {
 
 const create = async ({analysisDate, registerDate, name, reportNumber, sampleNumber, sand, silt, clay, gridId, userId}: PhysicalLaboratoryReportInterface) => {
     try {
+        analysisDate = new Date(analysisDate);
+        registerDate = new Date(registerDate);
         createPhysicalLaboratoryReportSchema.parse({analysisDate, registerDate, name, reportNumber, sampleNumber, sand, silt, clay, gridId, userId});
+        analysisDate = new Date(analysisDate).toISOString().split('T').join(' ') as unknown as Date;
+        registerDate = new Date(registerDate).toISOString().split('T').join(' ') as unknown as Date;
+
         const response = await PhysicalLaboratoryReport.create({analysisDate, registerDate, name, reportNumber, sampleNumber, sand, silt, clay, gridId, userId});
         if (response instanceof PhysicalLaboratoryReport) {
             return { success: true, id: response.id };
@@ -61,8 +64,12 @@ const create = async ({analysisDate, registerDate, name, reportNumber, sampleNum
 
 const get = async ({id, gridId, userId}: PhysicalLaboratoryReportQuery) => {
     try {
+        const where: PhysicalLaboratoryReportQuery = {};
         getPhysicalLaboratoryReportSchema.parse({id, gridId, userId});
-        const physicalLaboratoryReport = await PhysicalLaboratoryReport.findOne({ where: {id, gridId, userId} });
+        if (id) where.id = id;
+        if (gridId) where.gridId = gridId;
+        if (userId) where.userId = userId;
+        const physicalLaboratoryReport = await PhysicalLaboratoryReport.findOne({ where });
         if (!physicalLaboratoryReport) {
             return { success: false, error: 'Relatório de laboratório físico não encontrado' };
         }

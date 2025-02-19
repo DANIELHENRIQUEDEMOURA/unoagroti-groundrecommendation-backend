@@ -2,10 +2,26 @@ import { physicalLaboratoryReportServices } from '../services/physicalLaboratory
 import { Request, Response } from 'express';
 import { userServices } from '../services/user.js';
 import { CustomRequest } from '../utils/middleware.js';
+import { User } from '../models/User.js';
 
-const create = async (req: Request, res: Response): Promise<void> => {
+const create = async (req: CustomRequest, res: Response): Promise<void> => {
     try {
-        const response = await physicalLaboratoryReportServices.create(req.body);
+        if (!req.user) {
+            res.status(401).send({ success: false, error: 'Unauthorized' });
+            return;
+        }
+        const userEmail = req.user.email
+        const user = await User.findOne({
+            where: {
+                email: userEmail,
+            }
+        });
+        if (!user) {
+            res.status(400).send({ success: false, error: 'User not found' });
+            return;
+        }
+        const userId = user.dataValues.id
+        const response = await physicalLaboratoryReportServices.create({...req.body, userId});
         if (response.success) {
             res.status(201).send(response);
             return;
