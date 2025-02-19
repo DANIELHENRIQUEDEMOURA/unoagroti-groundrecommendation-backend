@@ -5,9 +5,10 @@ import { User } from "./User.js";
 
 interface GridAttributes {
     id: number;
+    identifier: string;
     latitude: string;
     longitude: string;
-    area_hectare: number;
+    areaHectare: number;
     plotId: number;
     userId: number;
 }
@@ -16,9 +17,10 @@ interface GridCreationAttributes extends Optional<GridAttributes, 'id'> {}
 
 class Grid extends Model<GridAttributes, GridCreationAttributes> implements GridAttributes {
     public id!: number;
+    public identifier!: string;
     public latitude!: string;
     public longitude!: string;
-    public area_hectare!: number;
+    public areaHectare!: number;
     public plotId!: number;
     public userId!: number;
 }
@@ -31,6 +33,10 @@ Grid.init(
         autoIncrement: true,
         allowNull: false,
     },
+    identifier: {
+        type: DataTypes.STRING,
+        allowNull: false,
+    },
     latitude: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -39,7 +45,7 @@ Grid.init(
         type: DataTypes.STRING,
         allowNull: false,
     },
-    area_hectare: {
+    areaHectare: {
         type: DataTypes.FLOAT,
         allowNull: false,
     },
