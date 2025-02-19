@@ -145,8 +145,6 @@ const getByGridId = async (gridId: number) => {
     }
 };
 
-
-
 const update = async ({ id, name, owner, city }: FarmQuery) => {
     try {
         updateFarmSchema.parse({ id, name, owner, city });

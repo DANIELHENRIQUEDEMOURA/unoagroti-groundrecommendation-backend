@@ -11,7 +11,7 @@ const createAgriculturalYearSchema = z.object({
 });
 
 const getAgriculturalYearSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
+    id: z.number().refine((val) => !isNaN(Number(val)), {
         message: "O ID deve ser numérico",
     }).optional(),
     userId: z.number().optional(),
@@ -38,7 +38,6 @@ const create = async ({platationType, platationDate, harvestDate, hasvestBags, s
         createAgriculturalYearSchema.parse({platationType, platationDate, harvestDate, hasvestBags, seed, userId});
         platationDate = new Date(platationDate).toISOString().split('T').join(' ') as unknown as Date;
         harvestDate = new Date(harvestDate).toISOString().split('T').join(' ') as unknown as Date;
-        console.log({platationDate, harvestDate});
         const response = await AgriculturalYear.create({platationType, platationDate, harvestDate, hasvestBags, seed, userId});
         if (response instanceof AgriculturalYear) {
             return { success: true, id: response.id };
