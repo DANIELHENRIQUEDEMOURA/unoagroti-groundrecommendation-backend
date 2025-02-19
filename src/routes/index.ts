@@ -19,8 +19,9 @@ routes.post('/register', userController.create);
 
 routes.post('/farm', checkTokenMiddleware, validatePermission, FarmController.create);
 routes.get('/farm', checkTokenMiddleware, validatePermission, FarmController.getAll);
-routes.get('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.get);
 routes.get('/farm/by-user', checkTokenMiddleware, validatePermission, FarmController.getByUserId);
+routes.get('/farm/by-grid/:id', checkTokenMiddleware, validatePermission, FarmController.getByGridId);
+routes.get('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.get);
 routes.patch('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.update);
 routes.delete('/farm/:id', checkTokenMiddleware, validatePermission, FarmController.remove);
 
@@ -32,8 +33,10 @@ routes.delete('/plot/:id', checkTokenMiddleware, validatePermission, PlotControl
 
 routes.post('/grid', checkTokenMiddleware, validatePermission, GridController.create);
 routes.get('/grid', checkTokenMiddleware, validatePermission, GridController.getAll);
-routes.get('/grid/:id', checkTokenMiddleware, validatePermission, GridController.get);
 routes.get('/grid/by-user', checkTokenMiddleware, validatePermission, GridController.getByUserId);
+routes.get('/grid/by-farm', checkTokenMiddleware, validatePermission, GridController.getByFarmId);
+routes.get('/grid/include-plot/:id', checkTokenMiddleware, validatePermission, GridController.getIncludePlot);
+routes.get('/grid/:id', checkTokenMiddleware, validatePermission, GridController.get);
 routes.patch('/grid/:id', checkTokenMiddleware, validatePermission, GridController.update);
 routes.delete('/grid/:id', checkTokenMiddleware, validatePermission, GridController.remove);
 
