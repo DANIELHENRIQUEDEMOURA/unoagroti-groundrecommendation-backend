@@ -17,10 +17,8 @@ const createBiologicalLaboratoryReportSchema = z.object({
 });
 
 const getBiologicalLaboratoryReportSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
-        message: "O ID deve ser numérico",
-    }).optional(),
-    gridId: z.number().optional(),
+    id: z.number().optional(),
+    gridId: z.string().optional().transform((val) => val ? parseInt(val) : undefined),
     userId: z.number().optional(),
 });
 
@@ -47,7 +45,12 @@ export type BiologicalLaboratoryReportInterface = {
 
 const create = async ({analysisDate, registerDate, name, reportNumber, sampleNumber, cbm, betaGlucosidase, airPhosphatase, acidPhosphatase, organicMatter, gridId, userId}: BiologicalLaboratoryReportInterface) => {
     try {
+        analysisDate = new Date(analysisDate);
+        registerDate = new Date(registerDate);
         createBiologicalLaboratoryReportSchema.parse({analysisDate, registerDate, name, reportNumber, sampleNumber, cbm, betaGlucosidase, airPhosphatase, acidPhosphatase, organicMatter, gridId, userId});
+        analysisDate = new Date(analysisDate).toISOString().split('T').join(' ') as unknown as Date;
+        registerDate = new Date(registerDate).toISOString().split('T').join(' ') as unknown as Date;
+
         const response = await BiologicalLaboratoryReport.create({analysisDate, registerDate, name, reportNumber, sampleNumber, cbm, betaGlucosidase, airPhosphatase, acidPhosphatase, organicMatter, gridId, userId});
         if (response instanceof BiologicalLaboratoryReport) {
             return { success: true, id: response.id };
