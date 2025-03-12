@@ -5,15 +5,13 @@ const createSoilAnalysisSchema = z.object({
     date: z.date(),
     agriculturalYearId: z.number().min(1, 'O ID do ano agrícola é obrigatório'),
     gridId: z.number().min(1, 'O ID da grade é obrigatório'),
-    laboratoryReportId: z.number().min(1, 'O ID do relatório de laboratório é obrigatório'),
+    chemicalLaboratoryReportId: z.number().min(1, 'O ID do relatório de laboratório químico é obrigatório'),
     physicalLaboratoryReportId: z.number().min(1, 'O ID do relatório de laboratório físico é obrigatório'),
     biologicalLaboratoryReportId: z.number().min(1, 'O ID do relatório de laboratório biológico é obrigatório'),
 });
 
 const getSoilAnalysisSchema = z.object({
-    id: z.string().refine((val) => !isNaN(Number(val)), {
-        message: "O ID deve ser numérico",
-    }).optional(),
+    id: z.number().optional(),
     agriculturalYearId: z.number().optional(),
     gridId: z.number().optional(),
 });
@@ -22,7 +20,7 @@ export type SoilAnalysisInterface = {
     date: Date;
     agriculturalYearId: number;
     gridId: number;
-    laboratoryReportId: number;
+    chemicalLaboratoryReportId: number;
     physicalLaboratoryReportId: number;
     biologicalLaboratoryReportId: number;
 }
@@ -33,10 +31,13 @@ export type SoilAnalysisQuery = {
     gridId?: number;
 }
 
-const create = async ({date, agriculturalYearId, gridId, laboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId}: SoilAnalysisInterface) => {
+const create = async ({date, agriculturalYearId, gridId, chemicalLaboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId}: SoilAnalysisInterface) => {
     try {
-        createSoilAnalysisSchema.parse({date, agriculturalYearId, gridId, laboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId});
-        const response = await SoilAnalysis.create({date, agriculturalYearId, gridId, laboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId});
+        date = new Date(date);
+        createSoilAnalysisSchema.parse({date, agriculturalYearId, gridId, chemicalLaboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId});
+        date = new Date(date).toISOString().split('T').join(' ') as unknown as Date;
+
+        const response = await SoilAnalysis.create({date, agriculturalYearId, gridId, chemicalLaboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId});
         if (response instanceof SoilAnalysis) {
             return { success: true, id: response.id };
         } else {
@@ -53,8 +54,12 @@ const create = async ({date, agriculturalYearId, gridId, laboratoryReportId, phy
 
 const get = async ({id, agriculturalYearId, gridId}: SoilAnalysisQuery) => {
     try {
-        getSoilAnalysisSchema.parse({id, agriculturalYearId, gridId});
-        const soilAnalysis = await SoilAnalysis.findOne({ where: {id, agriculturalYearId, gridId} });
+        const query: SoilAnalysisQuery = {};
+        getSoilAnalysisSchema.parse(query);
+        if (id) query.id = id;
+        if (agriculturalYearId) query.agriculturalYearId = agriculturalYearId;
+        if (gridId) query.gridId = gridId;
+        const soilAnalysis = await SoilAnalysis.findOne({ where: query });
         if (!soilAnalysis) {
             return { success: false, error: 'Análise de solo não encontrada' };
         }
@@ -78,13 +83,24 @@ const getAll = async () => {
     }
 };
 
-const update = async (id: number, {date, agriculturalYearId, gridId, laboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId}: SoilAnalysisInterface) => {
+const update = async (id: number, {date, agriculturalYearId, gridId, chemicalLaboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId}: SoilAnalysisInterface) => {
     try {
         const soilAnalysis = await SoilAnalysis.findByPk(id);
         if (!soilAnalysis) {
             return { success: false, error: 'Análise de solo não encontrada' };
         }
-        await soilAnalysis.update({date, agriculturalYearId, gridId, laboratoryReportId, physicalLaboratoryReportId, biologicalLaboratoryReportId});
+        
+        // Ensure that the IDs are correctly extracted as numbers
+        const updatedData = {
+            date,
+            agriculturalYearId,
+            gridId,
+            chemicalLaboratoryReportId: Number(chemicalLaboratoryReportId),
+            physicalLaboratoryReportId: Number(physicalLaboratoryReportId),
+            biologicalLaboratoryReportId: Number(biologicalLaboratoryReportId)
+        };
+
+        await soilAnalysis.update(updatedData);
         return { success: true, message: 'Análise de solo atualizada com sucesso' };
     } catch (error) {
         console.log(error);

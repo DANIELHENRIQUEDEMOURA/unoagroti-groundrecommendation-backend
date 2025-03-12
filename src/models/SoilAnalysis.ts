@@ -3,7 +3,7 @@ import { Model, DataTypes, Optional } from "sequelize";
 import { User } from "./User.js";
 import { AgriculturalYear } from "./AgriculturalYear.js";
 import { Grid } from "./Grid.js";
-import { LaboratoryReport } from "./LaboratoryReport.js";
+import { ChemicalLaboratoryReport } from "./ChemicalLaboratoryReport.js";
 import { PhysicalLaboratoryReport } from "./PhysicalLaboratoryReport.js";
 import { BiologicalLaboratoryReport } from "./BiologicalLaboratoryReport.js";
 
@@ -11,7 +11,7 @@ interface SoilAnalysisAttributes {
     id: number;
     date: Date;
     agriculturalYearId: number;
-    laboratoryReportId: number;
+    chemicalLaboratoryReportId: number;
     physicalLaboratoryReportId: number;
     biologicalLaboratoryReportId: number;
     gridId: number;
@@ -23,7 +23,7 @@ class SoilAnalysis extends Model<SoilAnalysisAttributes, SoilAnalysisCreationAtt
     public id!: number;
     public date!: Date;
     public agriculturalYearId!: number;
-    public laboratoryReportId!: number;
+    public chemicalLaboratoryReportId!: number;
     public physicalLaboratoryReportId!: number;
     public biologicalLaboratoryReportId!: number;
     public gridId!: number; 
@@ -59,8 +59,8 @@ SoilAnalysis.init({
             key: 'id',
         },
     },
-    laboratoryReportId: {
-        field: 'laboratory_report_id',
+    chemicalLaboratoryReportId: {
+        field: 'chemical_laboratory_report_id',
         type: DataTypes.INTEGER,
         allowNull: false,
         references: {
@@ -97,8 +97,8 @@ SoilAnalysis.init({
   }
 );
 
-SoilAnalysis.belongsTo(LaboratoryReport, { foreignKey: 'laboratory_report_id' });
-LaboratoryReport.hasMany(SoilAnalysis, { foreignKey: 'laboratory_report_id' });
+SoilAnalysis.belongsTo(ChemicalLaboratoryReport, { foreignKey: 'chemical_laboratory_report_id' });
+ChemicalLaboratoryReport.hasMany(SoilAnalysis, { foreignKey: 'chemical_laboratory_report_id' });
 
 SoilAnalysis.belongsTo(PhysicalLaboratoryReport, { foreignKey: 'physical_laboratory_report_id' });
 PhysicalLaboratoryReport.hasMany(SoilAnalysis, { foreignKey: 'physical_laboratory_report_id' });
