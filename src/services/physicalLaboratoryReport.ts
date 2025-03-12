@@ -16,7 +16,7 @@ const createPhysicalLaboratoryReportSchema = z.object({
 
 const getPhysicalLaboratoryReportSchema = z.object({
     id: z.number().optional(),
-    gridId: z.number().optional(),
+    gridId: z.string().optional().transform((val) => val ? parseInt(val) : undefined),
     userId: z.number().optional(),
 });
 

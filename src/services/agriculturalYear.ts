@@ -55,8 +55,8 @@ const create = async ({platationType, platationDate, harvestDate, hasvestBags, s
 
 const get = async (query: AgriculturalYearQuery) => {
     try {
-        getAgriculturalYearSchema.parse(query);
-        const agriculturalYear = await AgriculturalYear.findOne({ where: query });
+        const parsedQuery = getAgriculturalYearSchema.parse(query);
+        const agriculturalYear = await AgriculturalYear.findOne({ where: parsedQuery });
         if (!agriculturalYear) {
             return { success: false, error: 'Ano agrícola não encontrado' };
         }
