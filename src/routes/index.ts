@@ -6,7 +6,7 @@ import { FarmController } from "../controllers/farm.js";
 import { PlotController } from "../controllers/plot.js";
 import { GridController } from "../controllers/grid.js";
 import { AgriculturalYearController } from "../controllers/agriculturaYear.js";    
-import { LaboratoryReportController } from "../controllers/laboratoryReport.js";
+import { ChemicalLaboratoryReportController } from "../controllers/chemicalLaboratoryReport.js";
 import { PhysicalLaboratoryReportController } from "../controllers/physicalLaboratory.js";
 import { BiologicalLaboratoryReportController } from "../controllers/biologicalLaboratory.js";
 import { SoilAnalysisController } from "../controllers/soilAnalysis.js";
@@ -47,12 +47,12 @@ routes.get('/agricultural-year/:id', checkTokenMiddleware, validatePermission, A
 routes.patch('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.update);
 routes.delete('/agricultural-year/:id', checkTokenMiddleware, validatePermission, AgriculturalYearController.remove);
 
-routes.post('/laboratory-report', checkTokenMiddleware, validatePermission, LaboratoryReportController.create);
-routes.get('/laboratory-report', checkTokenMiddleware, validatePermission, LaboratoryReportController.getAll);
-routes.get('/laboratory-report/:id', checkTokenMiddleware, validatePermission, LaboratoryReportController.get);
-routes.get('/laboratory-report/by-user', checkTokenMiddleware, validatePermission, LaboratoryReportController.getByUserId);
-routes.patch('/laboratory-report/:id', checkTokenMiddleware, validatePermission, LaboratoryReportController.update);
-routes.delete('/laboratory-report/:id', checkTokenMiddleware, validatePermission, LaboratoryReportController.remove);
+routes.post('/chemical-laboratory-report', checkTokenMiddleware, validatePermission, ChemicalLaboratoryReportController.create);
+routes.get('/chemical-laboratory-report', checkTokenMiddleware, validatePermission, ChemicalLaboratoryReportController.getAll);
+routes.get('/chemical-laboratory-report/:id', checkTokenMiddleware, validatePermission, ChemicalLaboratoryReportController.get);
+routes.get('/chemical-laboratory-report/by-user', checkTokenMiddleware, validatePermission, ChemicalLaboratoryReportController.getByUserId);
+routes.patch('/chemical-laboratory-report/:id', checkTokenMiddleware, validatePermission, ChemicalLaboratoryReportController.update);
+routes.delete('/chemical-laboratory-report/:id', checkTokenMiddleware, validatePermission, ChemicalLaboratoryReportController.remove);
 
 routes.post('/physical-laboratory-report', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.create);
 routes.get('/physical-laboratory-report', checkTokenMiddleware, validatePermission, PhysicalLaboratoryReportController.getAll);
