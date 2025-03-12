@@ -3,7 +3,7 @@ import { Model, DataTypes, Optional } from "sequelize";
 import { Grid } from "./Grid.js";
 import { User } from "./User.js";
 
-interface LaboratoryReportAttributes {
+interface ChemicalLaboratoryReportAttributes {
     id: number;
     analysisDate: Date;
     registerDate: Date;
@@ -12,19 +12,19 @@ interface LaboratoryReportAttributes {
     sampleNumber: string;
     phWater: number;
     smp: number;
-    relation_ca_mg: number;
+        relationCmMg: number;
     clay: number;
     organicMatter: number;
     pMgL: number;
     kMgL: number;
-    ctc_dm_3: number;
+    ctcDm3: number;
     gridId: number;
     userId: number;
 }
 
-interface LaboratoryReportCreationAttributes extends Optional<LaboratoryReportAttributes, 'id'> {}
+interface ChemicalLaboratoryReportCreationAttributes extends Optional<ChemicalLaboratoryReportAttributes, 'id'> {}
 
-class LaboratoryReport extends Model<LaboratoryReportAttributes, LaboratoryReportCreationAttributes> implements LaboratoryReportAttributes {
+class ChemicalLaboratoryReport extends Model<ChemicalLaboratoryReportAttributes, ChemicalLaboratoryReportCreationAttributes> implements ChemicalLaboratoryReportAttributes {
     public id!: number;
     public analysisDate!: Date;
     public registerDate!: Date;
@@ -33,17 +33,17 @@ class LaboratoryReport extends Model<LaboratoryReportAttributes, LaboratoryRepor
     public sampleNumber!: string;
     public phWater!: number;
     public smp!: number;
-    public relation_ca_mg!: number;
+    public relationCmMg!: number;
     public clay!: number;
     public organicMatter!: number;
     public pMgL!: number;
     public kMgL!: number;
-    public ctc_dm_3!: number;
+    public ctcDm3!: number;
     public gridId!: number;
     public userId!: number;
 }
 
-LaboratoryReport.init(
+ChemicalLaboratoryReport.init(
   {
     id: {
         type: DataTypes.INTEGER,
@@ -86,8 +86,8 @@ LaboratoryReport.init(
         type: DataTypes.FLOAT,
         allowNull: false,
     },
-    relation_ca_mg: {
-        field: 'relation_ca_mg',
+    relationCmMg: {
+        field: 'relation_cm_mg',
         type: DataTypes.FLOAT,
         allowNull: false,
     },
@@ -111,7 +111,7 @@ LaboratoryReport.init(
         type: DataTypes.FLOAT,
         allowNull: false,
     },
-    ctc_dm_3: {
+    ctcDm3: {
         field: 'ctc_dm_3',
         type: DataTypes.FLOAT,
         allowNull: false,
@@ -145,10 +145,10 @@ LaboratoryReport.init(
   }
 );
 
-LaboratoryReport.belongsTo(Grid, { foreignKey: 'grid_id' });
-Grid.hasMany(LaboratoryReport, { foreignKey: 'grid_id' });
+ChemicalLaboratoryReport.belongsTo(Grid, { foreignKey: 'grid_id' });
+Grid.hasMany(ChemicalLaboratoryReport, { foreignKey: 'grid_id' });
 
-LaboratoryReport.belongsTo(User, { foreignKey: 'user_id' });
-User.hasMany(LaboratoryReport, { foreignKey: 'user_id' });
+ChemicalLaboratoryReport.belongsTo(User, { foreignKey: 'user_id' });
+User.hasMany(ChemicalLaboratoryReport, { foreignKey: 'user_id' });
 
-export {LaboratoryReport}
+export {ChemicalLaboratoryReport}

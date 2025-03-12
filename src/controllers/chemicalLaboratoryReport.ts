@@ -1,11 +1,27 @@
-import { laboratoryReportServices } from '../services/laboratoryReport.js';
+import { chemicalLaboratoryReportServices } from '../services/chemicalLaboratoryReport.js';
 import { Request, Response } from 'express';
 import { CustomRequest } from '../utils/middleware.js';
 import { userServices } from '../services/user.js';
+import { User } from '../models/User.js';
 
-const create = async (req: Request, res: Response): Promise<void> => {
+const create = async (req: CustomRequest, res: Response): Promise<void> => {
     try {
-        const response = await laboratoryReportServices.create(req.body);
+        if (!req.user) {
+            res.status(401).send({ success: false, error: 'Unauthorized' });
+            return;
+        }
+        const userEmail = req.user.email
+        const user = await User.findOne({
+            where: {
+                email: userEmail,
+            }
+        });
+        if (!user) {
+            res.status(400).send({ success: false, error: 'User not found' });
+            return;
+        }
+        const userId = user.dataValues.id
+        const response = await chemicalLaboratoryReportServices.create({...req.body, userId});
         if (response.success) {
             res.status(201).send(response);
             return;
@@ -22,7 +38,7 @@ const create = async (req: Request, res: Response): Promise<void> => {
 
 const get = async (req: Request, res: Response): Promise<void> => {
     try {
-        const response = await laboratoryReportServices.get({id: Number(req.params.id)});
+        const response = await chemicalLaboratoryReportServices.get({id: Number(req.params.id)});
         if (response.success) {
             res.status(200).send(response);
             return;
@@ -39,7 +55,7 @@ const get = async (req: Request, res: Response): Promise<void> => {
 
 const getAll = async (req: Request, res: Response): Promise<void> => {
     try {
-        const response = await laboratoryReportServices.getAll(req.query);
+        const response = await chemicalLaboratoryReportServices.getAll(req.query);
         if (response.success) {
             res.status(200).send(response);
             return;
@@ -66,7 +82,7 @@ const getByUserId = async (req: CustomRequest, res: Response): Promise<void> => 
             res.status(404).send({ success: false, error: 'User not found' });
             return;
         }
-        const response = await laboratoryReportServices.getAll({userId: user.data.id});
+        const response = await chemicalLaboratoryReportServices.getAll({userId: user.data.id});
         if (response.success) {
             res.status(200).send(response);
             return;
@@ -83,7 +99,7 @@ const getByUserId = async (req: CustomRequest, res: Response): Promise<void> => 
 
 const update = async (req: Request, res: Response): Promise<void> => {
     try {
-        const response = await laboratoryReportServices.update(Number(req.params.id), req.body);
+        const response = await chemicalLaboratoryReportServices.update(Number(req.params.id), req.body);
         if (response.success) {
             res.status(200).send(response);
             return;
@@ -100,7 +116,7 @@ const update = async (req: Request, res: Response): Promise<void> => {
 
 const remove = async (req: Request, res: Response): Promise<void> => {
     try {
-        const response = await laboratoryReportServices.remove(Number(req.params.id));
+        const response = await chemicalLaboratoryReportServices.remove(Number(req.params.id));
         if (response.success) {
             res.status(200).send(response);
             return;
@@ -116,4 +132,4 @@ const remove = async (req: Request, res: Response): Promise<void> => {
 };
 
 export { create, get, getAll, update, remove, getByUserId };
-export const LaboratoryReportController = { create, get, getAll, update, remove, getByUserId };
+export const ChemicalLaboratoryReportController = { create, get, getAll, update, remove, getByUserId };
