@@ -1,5 +1,11 @@
 import { SoilAnalysis } from '../models/SoilAnalysis.js';
 import { z } from 'zod';
+import { recommendationServices } from './recommendation.js'; 
+import { biologicalLaboratoryReportServices } from './biologicalLaboratoryReport.js';
+import { physicalLaboratoryReportServices } from './physicalLaboratoryReport.js';
+import { chemicalLaboratoryReportServices } from './chemicalLaboratoryReport.js';
+import { plotServices } from './plot.js';
+import { gridServices } from './grid.js';
 
 const createSoilAnalysisSchema = z.object({
     date: z.date(),
@@ -101,6 +107,52 @@ const update = async (id: number, {date, agriculturalYearId, gridId, chemicalLab
         };
 
         await soilAnalysis.update(updatedData);
+        const chemicalLaboratoryReport = await chemicalLaboratoryReportServices.get({id: updatedData.chemicalLaboratoryReportId});
+        const physicalLaboratoryReport = await physicalLaboratoryReportServices.get({id: updatedData.physicalLaboratoryReportId});
+        const biologicalLaboratoryReport = await biologicalLaboratoryReportServices.get({id: updatedData.biologicalLaboratoryReportId});
+        const grid = await gridServices.get({id: updatedData.gridId});
+        const plot = await plotServices.get({id: grid.data!.plotId});
+
+        recommendationServices.create({ // promisse
+            chemicalLabReport: {
+                id: chemicalLaboratoryReport.data!.dataValues!.id,
+                phWater: chemicalLaboratoryReport.data!.dataValues!.phWater,
+                smp: chemicalLaboratoryReport.data!.dataValues!.smp,
+                relationCmMg: chemicalLaboratoryReport.data!.dataValues!.relationCmMg,
+                clay: chemicalLaboratoryReport.data!.dataValues!.clay,
+                organicMatter: chemicalLaboratoryReport.data!.dataValues!.organicMatter,
+                pMgL: chemicalLaboratoryReport.data!.dataValues!.pMgL,
+                kMgL: chemicalLaboratoryReport.data!.dataValues!.kMgL,
+                ctcDm3: chemicalLaboratoryReport.data!.dataValues!.ctcDm3
+            },
+            plotData: {
+                id: plot.data!.dataValues!.id,
+                currentCulture: plot.data!.dataValues.currentCulture,
+                areaCondition: plot.data!.dataValues.areaCondition,
+                managementSystem: plot.data!.dataValues.managementSystem,
+                prntApplied: plot.data!.dataValues.prntApplied,
+                yieldExpect: plot.data!.dataValues.yieldExpect,
+                previousCulture: plot.data!.dataValues.previousCulture,
+                plantDensityHectare: plot.data!.dataValues.plantDensityHectare,
+                numberOfPlanting: plot.data!.dataValues.numberOfPlanting,
+            },
+            biologicalLabReport: {
+                id: biologicalLaboratoryReport.data!.dataValues!.id,
+                cbm: biologicalLaboratoryReport.data!.dataValues!.cbm,
+                betaGlucosidase: biologicalLaboratoryReport.data!.dataValues!.betaGlucosidase,
+                airPhosphatase: biologicalLaboratoryReport.data!.dataValues!.airPhosphatase,
+                acidPhosphatase: biologicalLaboratoryReport.data!.dataValues!.acidPhosphatase,
+                organicMatter: biologicalLaboratoryReport.data!.dataValues!.organicMatter
+            },
+            physicalLabReport: {
+                id: physicalLaboratoryReport.data!.dataValues!.id,
+                sand: physicalLaboratoryReport.data!.dataValues!.sand,
+                clay: physicalLaboratoryReport.data!.dataValues!.clay,
+                silt: physicalLaboratoryReport.data!.dataValues!.silt
+            },
+            soilAnalysisId: id,
+            plotId: plot.data!.dataValues!.id
+        });
         return { success: true, message: 'Análise de solo atualizada com sucesso' };
     } catch (error) {
         console.log(error);
