@@ -8,8 +8,9 @@ import { PhysicalLaboratoryReport } from "./PhysicalLaboratoryReport.js";
 import { ChemicalLaboratoryReport } from "./ChemicalLaboratoryReport.js";
 import { BiologicalLaboratoryReport } from "./BiologicalLaboratoryReport.js";
 import { SoilSample } from "./SoilSample.js";
+import { Recommendation } from "./Recommendation.js";
 
-const forceRecreate = process.argv.includes('--recreate-database')
+const forceRecreate = false
 await User.sync({force: forceRecreate});
 await Farm.sync({force: forceRecreate});
 await Plot.sync({force: forceRecreate});
@@ -20,3 +21,4 @@ await BiologicalLaboratoryReport.sync({force: forceRecreate});
 await ChemicalLaboratoryReport.sync({force: forceRecreate});
 await SoilAnalysis.sync({force: forceRecreate});
 await SoilSample.sync({force: forceRecreate});
+await Recommendation.sync({force: forceRecreate});

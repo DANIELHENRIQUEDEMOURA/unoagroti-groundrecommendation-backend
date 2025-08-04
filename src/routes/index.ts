@@ -11,6 +11,7 @@ import { PhysicalLaboratoryReportController } from "../controllers/physicalLabor
 import { BiologicalLaboratoryReportController } from "../controllers/biologicalLaboratory.js";
 import { SoilAnalysisController } from "../controllers/soilAnalysis.js";
 import { SoilSampleController } from "../controllers/soilSample.js";
+import { RecommendationController } from "../controllers/recommendation.js";
 
 const routes = Router();
 
@@ -79,5 +80,13 @@ routes.get('/soil-sample', checkTokenMiddleware, validatePermission, SoilSampleC
 routes.get('/soil-sample/:id', checkTokenMiddleware, validatePermission, SoilSampleController.get);
 routes.patch('/soil-sample/:id', checkTokenMiddleware, validatePermission, SoilSampleController.update);
 routes.delete('/soil-sample/:id', checkTokenMiddleware, validatePermission, SoilSampleController.remove);
+
+// Rotas de recomendação
+// routes.get('/recommendation', checkTokenMiddleware, validatePermission, RecommendationController.getAll);
+// routes.get('/recommendation/:id', checkTokenMiddleware, validatePermission, RecommendationController.get);
+// routes.post('/recommendation/generate', checkTokenMiddleware, validatePermission, RecommendationController.generateRecommendation);
+routes.get('/recommendation', checkTokenMiddleware, validatePermission, RecommendationController.getAll);
+routes.get('/recommendation/:id', checkTokenMiddleware, validatePermission, RecommendationController.get);
+routes.get('/t/recommendation/:id', checkTokenMiddleware, validatePermission, RecommendationController.get);
 
 export { routes };

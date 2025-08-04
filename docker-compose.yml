@@ -15,20 +15,20 @@ services:
       - app-network
     restart: no
   
-  node-app:
-    build: 
-      context: .
-      dockerfile: Dockerfile.node
-    volumes:
-      - .:/app
-      - /app/node_modules
-    ports:
-      - "${PORT}:${PORT}"
-    depends_on:
-      - database
-    command: npm run dev
-    networks:
-    - app-network
+  # node-app:
+  #   build: 
+  #     context: .
+  #     dockerfile: Dockerfile.node
+  #   volumes:
+  #     - .:/app
+  #     - /app/node_modules
+  #   ports:
+  #     - "${PORT}:${PORT}"
+  #   depends_on:
+  #     - database
+  #   command: npm run dev
+  #   networks:
+  #   - app-network
 
 volumes:
   persist_data:
